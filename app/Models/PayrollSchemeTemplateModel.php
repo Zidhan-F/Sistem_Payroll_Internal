@@ -2,17 +2,17 @@
 
 namespace App\Models;
 
-use CodeIgniter\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class PayrollSchemeTemplateModel extends Model
 {
-    protected $table            = 'payroll_scheme_templates';
-    protected $primaryKey       = 'id';
-    protected $useAutoIncrement = true;
-    protected $returnType       = 'array';
-    protected $useSoftDeletes   = false;
-    protected $protectFields    = true;
-    protected $allowedFields    = [
+    use HasFactory;
+
+    protected $table = 'payroll_scheme_templates';
+    protected $primaryKey = 'id';
+
+    protected $fillable = [
         'client_id',
         'division_id',
         'department_id',

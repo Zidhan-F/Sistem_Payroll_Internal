@@ -2,38 +2,46 @@
 
 namespace App\Models;
 
-use CodeIgniter\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class WorkLocationModel extends Model
 {
-    protected $table            = 'work_locations';
-    protected $primaryKey       = 'id';
-    protected $useAutoIncrement = true;
-    protected $returnType       = 'array';
-    protected $allowedFields    = [
-        'client_id', 'lokasi_kerja', 'location_code', 
-        'division_id', 'department_id', 'position_id', 
-        'provinsi', 'kota_kabupaten'
-    ];
-    protected $useTimestamps    = true;
+    use HasFactory;
 
-    protected $validationRules    = [
-        'lokasi_kerja'  => 'required',
-    ];
-    
-    protected $validationMessages = [
-        'lokasi_kerja' => [
-            'required' => 'Nama lokasi kerja wajib diisi.'
-        ]
+    protected $table = 'work_locations';
+    protected $primaryKey = 'id';
+
+    protected $fillable = [
+        'client_id',
+        'lokasi_kerja',
+        'location_code', 
+        'division_id',
+        'department_id',
+        'position_id', 
+        'provinsi',
+        'kota_kabupaten',
     ];
 
-    public function getFullData()
+    public function client(): BelongsTo
     {
-        return $this->select('work_locations.*, clients.nama as nama_klien, divisions.nama as nama_divisi, departments.nama as nama_dept, positions.nama as nama_posisi')
-                    ->join('clients', 'clients.id = work_locations.client_id', 'left')
-                    ->join('divisions', 'divisions.id = work_locations.division_id', 'left')
-                    ->join('departments', 'departments.id = work_locations.department_id', 'left')
-                    ->join('positions', 'positions.id = work_locations.position_id', 'left')
-                    ->findAll();
+        return $this->belongsTo(ClientModel::class, 'client_id');
+    }
+
+    public function division(): BelongsTo
+    {
+        return $this->belongsTo(DivisionModel::class, 'division_id');
+    }
+
+    public function department(): BelongsTo
+    {
+        return $this->belongsTo(DepartmentModel::class, 'department_id');
+    }
+
+    public function position(): BelongsTo
+    {
+        return $this->belongsTo(PositionModel::class, 'position_id');
     }
 }
+

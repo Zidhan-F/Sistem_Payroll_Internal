@@ -2,13 +2,16 @@
 
 namespace App\Models;
 
-use CodeIgniter\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class AttendanceModel extends Model
 {
-    protected $table            = 'attendances';
-    protected $primaryKey       = 'id';
-    protected $useAutoIncrement = true;
-    protected $returnType       = 'array';
-    protected $allowedFields    = ['employee_id', 'tanggal', 'status', 'jam_lembur'];
+    use HasFactory;
+
+    protected $table = 'attendances';
+    protected $primaryKey = 'id';
+
+    protected $fillable = ['employee_id', 'tanggal', 'status', 'jam_lembur'];
 }
+

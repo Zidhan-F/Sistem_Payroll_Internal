@@ -2,27 +2,30 @@
 
 namespace App\Models;
 
-use CodeIgniter\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class PayrollPeriodCheckModel extends Model
 {
-    protected $table            = 'payroll_period_checks';
-    protected $primaryKey       = 'id';
-    protected $useAutoIncrement = true;
-    protected $returnType       = 'array';
-    protected $allowedFields    = [
+    use HasFactory;
+
+    protected $table = 'payroll_period_checks';
+    protected $primaryKey = 'id';
+
+    protected $fillable = [
         'period_id', 'employee_id', 'issue_type', 'issue_detail', 'is_resolved'
     ];
 
     public function getByPeriod($periodId)
     {
-        return $this->where('period_id', $periodId)->findAll();
+        return static::where('period_id', $periodId)->get();
     }
 
     public function hasUnresolved($periodId)
     {
-        return $this->where('period_id', $periodId)
-                    ->where('is_resolved', 0)
-                    ->countAllResults() > 0;
+        return static::where('period_id', $periodId)
+            ->where('is_resolved', 0)
+            ->count() > 0;
     }
 }
+

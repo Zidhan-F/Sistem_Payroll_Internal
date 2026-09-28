@@ -2,27 +2,28 @@
 
 namespace App\Models;
 
-use CodeIgniter\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class SystemLogModel extends Model
 {
-    protected $table            = 'system_logs';
-    protected $primaryKey       = 'id';
-    protected $useAutoIncrement = true;
-    protected $returnType       = 'array';
-    protected $allowedFields    = [
+    use HasFactory;
+
+    protected $table = 'system_logs';
+    protected $primaryKey = 'id';
+
+    protected $fillable = [
         'description', 'client_id', 'action', 'created_by', 'user_name', 'created_at'
     ];
-    
-    // Gunakan useTimestamps true tapi hanya untuk created_at, kita bisa override
-    protected $useTimestamps    = false; 
+
+    public $timestamps = false;
 
     public function logAction($action, $description, $clientId = null, $createdBy = null)
     {
         $createdBy = $createdBy ?? session()->get('user_id') ?? 1;
         $userName = session()->get('username') ?? 'Sistem/Unknown';
 
-        return $this->insert([
+        return static::create([
             'action'      => $action,
             'status_log'  => $description,
             'client_id'   => $clientId,
@@ -32,3 +33,4 @@ class SystemLogModel extends Model
         ]);
     }
 }
+

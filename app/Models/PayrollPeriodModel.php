@@ -2,13 +2,16 @@
 
 namespace App\Models;
 
-use CodeIgniter\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class PayrollPeriodModel extends Model
 {
-    protected $table            = 'payroll_periods';
-    protected $primaryKey       = 'id';
-    protected $useAutoIncrement = true;
-    protected $returnType       = 'array';
-    protected $allowedFields    = ['client_id', 'bulan', 'tahun', 'status_cutoff', 'pay_date'];
+    use HasFactory;
+
+    protected $table = 'payroll_periods';
+    protected $primaryKey = 'id';
+
+    protected $fillable = ['client_id', 'bulan', 'tahun', 'status_cutoff', 'pay_date'];
 }
+

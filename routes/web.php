@@ -15,6 +15,8 @@ use App\Controllers\Payroll;
 use App\Controllers\UmkSeeder;
 use App\Controllers\Employee;
 use App\Controllers\WorkLocation;
+use App\Http\Controllers\WorkLocationController;
+
 use App\Controllers\Contract;
 use App\Controllers\Fpk;
 use App\Controllers\Ai;
@@ -101,8 +103,8 @@ Route::prefix('api')->middleware('role')->group(function() {
     Route::get('employees/{id}', [Employee::class, 'show']);
     Route::get('employees/next-employ-id', [Employee::class, 'nextEmployId']);
 
-    Route::get('work-locations', [WorkLocation::class, 'index']);
-    Route::get('work-locations/{id}', [WorkLocation::class, 'show']);
+    Route::get('work-locations', [WorkLocationController::class, 'index']);
+    Route::get('work-locations/{id}', [WorkLocationController::class, 'show']);
 
     Route::get('contracts/client/{id}', [Contract::class, 'getByClient']);
     Route::get('contracts/{id}', [Contract::class, 'show']);
@@ -241,9 +243,9 @@ Route::prefix('api')->middleware('role:hc_ops')->group(function() {
     Route::post('employee-shifts', [Api::class, 'assignEmployeeShift']);
     Route::delete('employee-shifts/{id}', [Api::class, 'deleteEmployeeShift']);
 
-    Route::post('work-locations', [WorkLocation::class, 'create']);
-    Route::put('work-locations/{id}', [WorkLocation::class, 'update']);
-    Route::delete('work-locations/{id}', [WorkLocation::class, 'delete']);
+    Route::post('work-locations', [WorkLocationController::class, 'create']);
+    Route::put('work-locations/{id}', [WorkLocationController::class, 'update']);
+    Route::delete('work-locations/{id}', [WorkLocationController::class, 'delete']);
 
     Route::post('fpk', [Fpk::class, 'create']);
     Route::put('fpk/{id}', [Fpk::class, 'update']);

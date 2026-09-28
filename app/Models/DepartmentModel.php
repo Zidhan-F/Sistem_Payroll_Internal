@@ -2,13 +2,16 @@
 
 namespace App\Models;
 
-use CodeIgniter\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class DepartmentModel extends Model
 {
-    protected $table            = 'departments';
-    protected $primaryKey       = 'id';
-    protected $useAutoIncrement = true;
-    protected $returnType       = 'array';
-    protected $allowedFields    = ['nama', 'division_id', 'client_id'];
+    use HasFactory;
+
+    protected $table = 'departments';
+    protected $primaryKey = 'id';
+
+    protected $fillable = ['nama', 'division_id', 'client_id'];
 }
+

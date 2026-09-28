@@ -2,13 +2,16 @@
 
 namespace App\Models;
 
-use CodeIgniter\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class DivisionModel extends Model
 {
-    protected $table            = 'divisions';
-    protected $primaryKey       = 'id';
-    protected $useAutoIncrement = true;
-    protected $returnType       = 'array';
-    protected $allowedFields    = ['nama', 'client_id'];
+    use HasFactory;
+
+    protected $table = 'divisions';
+    protected $primaryKey = 'id';
+
+    protected $fillable = ['nama', 'client_id'];
 }
+

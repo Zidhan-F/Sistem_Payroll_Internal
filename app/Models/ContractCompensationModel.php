@@ -2,15 +2,17 @@
 
 namespace App\Models;
 
-use CodeIgniter\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class ContractCompensationModel extends Model
 {
-    protected $table            = 'contract_compensations';
-    protected $primaryKey       = 'id';
-    protected $useAutoIncrement = true;
-    protected $returnType       = 'array';
-    protected $allowedFields    = [
+    use HasFactory;
+
+    protected $table = 'contract_compensations';
+    protected $primaryKey = 'id';
+
+    protected $fillable = [
         'employee_id', 'contract_id', 'client_id', 'basic_salary',
         'masa_kerja_tahun', 'masa_kerja_bulan', 'masa_kerja_hari',
         'multiplier', 'nilai_kompensasi', 'nilai_kompensasi_final',
@@ -18,7 +20,7 @@ class ContractCompensationModel extends Model
         'disetujui_oleh', 'disetujui_pada', 'catatan',
         'tgl_mulai_kerja', 'tgl_akhir_kontrak'
     ];
-    protected $useTimestamps    = true;
+
 
     /**
      * Menghitung nilai kompensasi kontrak berdasarkan masa kerja.
